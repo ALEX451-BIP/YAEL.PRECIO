@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yael - Gestión de Productos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3a0ca3;
+            --accent-color: #f72585;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --success-color: #4cc9f0;
+            --warning-color: #f8961e;
+            --danger-color: #e63946;
+            --border-radius: 12px;
+            --box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            transform: rotate(30deg);
+        }
+
+        .logo {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .logo span {
+            color: #ffd166;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .connection-status {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .status-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .status-connected {
+            background-color: var(--success-color);
+        }
+
+        .status-disconnected {
+            background-color: var(--danger-color);
+        }
+
+        .card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--light-color);
+            padding-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--primary-color);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: #f8f9fa;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary-color);
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+            outline: none;
+        }
+
+        .btn {
+            padding: 14px 24px;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            box-shadow: 0 4px 10px rgba(67, 97, 238, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(67, 97, 238, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(to right, var(--success-color), #4895ef);
+            color: white;
+            box-shadow: 0 4px 10px rgba(76, 201, 240, 0.3);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(76, 201, 240, 0.4);
+        }
+
+        .btn-warning {
+            background: linear-gradient(to right, var(--warning-color), #f3722c);
+            color: white;
+            box-shadow: 0 4px 10px rgba(248, 150, 30, 0.3);
+        }
+
+        .btn-warning:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(248, 150, 30, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(to right, var(--danger-color), #d00000);
+            color: white;
+            box-shadow: 0 4px 10px rgba(230, 57, 70, 0.3);
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(230, 57, 70, 0.4);
+        }
+
+        .search-box {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: #f8f9fa;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary-color);
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+            outline: none;
+        }
+
+        .search-btn {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(67, 97, 238, 0.3);
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(67, 97, 238, 0.4);
+        }
+
+        .search-result {
+            margin-top: 20px;
+            padding: 25px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: var(--border-radius);
+            min-height: 120px;
+            text-align: center;
+            border: 2px dashed #dee2e6;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .product-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            transition: var(--transition);
+        }
+
+        .product-item:hover {
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+            transform: translateX(5px);
+        }
+
+        .product-item:last-child {
+            border-bottom: none;
+        }
+
+        .product-name {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+        }
+
+        .product-price {
+            color: var(--accent-color);
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin: 15px 0;
+            text-align: center;
+            font-weight: 500;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .message.success {
+            background: linear-gradient(135deg, rgba(76, 201, 240, 0.2) 0%, rgba(72, 149, 239, 0.2) 100%);
+            color: #1a759f;
+            border-left: 4px solid var(--success-color);
+        }
+
+        .message.error {
+            background: linear-gradient(135deg, rgba(230, 57, 70, 0.2) 0%, rgba(208, 0, 0, 0.2) 100%);
+            color: var(--danger-color);
+            border-left: 4px solid var(--danger-color);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: var(--secondary-color);
+            font-size: 1rem;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: var(--border-radius);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .sort-info {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+            font-style: italic;
+            background: rgba(67, 97, 238, 0.1);
+            padding: 12px;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .product-count {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-left: 10px;
+        }
+
+        .batch-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #6c757d;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #dee2e6;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: var(--secondary-color);
+        }
+
+        @media (max-width: 768px) {
+            .search-box {
+                flex-direction: column;
+            }
+            
+            .product-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .product-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .form-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+
+            .batch-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">YA<span>EL</span></div>
+            <div class="subtitle">Sistema de Gestión de Productos</div>
+            <div class="connection-status">
+                <span id="statusIndicator" class="status-indicator status-disconnected"></span>
+                <span id="statusText">Conectando a la base de datos...</span>
+            </div>
+        </header>
+
+        <!-- Sección para agregar/editar productos (dueño) -->
+        <section class="card">
+            <h2 class="section-title"><i class="fas fa-plus-circle"></i> <span id="formTitle">Agregar Producto</span></h2>
+            <form id="productForm">
+                <div class="form-group">
+                    <label for="productName" class="form-label">Nombre del Producto</label>
+                    <input type="text" id="productName" class="form-input" placeholder="Ej: Laptop HP" required>
+                </div>
+                <div class="form-group">
+                    <label for="productPrice" class="form-label">Precio</label>
+                    <input type="number" id="productPrice" class="form-input" step="0.01" min="0" placeholder="Ej: 899.99" required>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" id="submitButton" class="btn btn-primary"><i class="fas fa-save"></i> Agregar Producto</button>
+                    <button type="button" id="cancelButton" class="btn btn-warning" style="display: none;"><i class="fas fa-times"></i> Cancelar</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Sección para buscar productos (trabajadores) -->
+        <section class="card">
+            <h2 class="section-title"><i class="fas fa-search"></i> Buscar Productos</h2>
+            <div class="search-box">
+                <input type="text" id="searchInput" class="search-input" placeholder="Escribe el nombre del producto...">
+                <button id="searchButton" class="search-btn"><i class="fas fa-search"></i> Buscar</button>
+            </div>
+            <div id="searchResult" class="search-result">
+                <p><i class="fas fa-info-circle"></i> Los resultados aparecerán aquí</p>
+            </div>
+        </section>
+
+        <!-- Lista de productos existentes -->
+        <section class="card">
+            <h2 class="section-title"><i class="fas fa-boxes"></i> Productos Existentes <span id="productCount" class="product-count">0</span></h2>
+            <div class="sort-info">Los productos se muestran en orden alfabético</div>
+            
+            <!-- Acciones por lotes -->
+            <div class="batch-actions">
+                <button id="clearAllBtn" class="btn btn-danger"><i class="fas fa-trash"></i> Eliminar Todos</button>
+            </div>
+            
+            <div id="productList">
+                <div class="loading">
+                    <i class="fas fa-spinner fa-spin"></i> Cargando productos...
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2025 Yael - Derechos reservados por Emmanuel</p>
+        </footer>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, enableIndexedDbPersistence, writeBatch } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-analytics.js";
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCR6ceIsKuyy_DtNejtPK2qoDdmr5hMXrA",
+            authDomain: "base-de-yael.firebaseapp.com",
+            projectId: "base-de-yael",
+            storageBucket: "base-de-yael.firebasestorage.app",
+            messagingSenderId: "576302660684",
+            appId: "1:576302660684:web:3e293d9aebfba55a4cc8e9",
+            measurementId: "G-FL4Z858FJ4"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        const db = getFirestore(app);
+
+        // Variables globales
+        let products = [];
+        let editingProductId = null;
+
+        // Elementos del DOM
+        const productForm = document.getElementById('productForm');
+        const productNameInput = document.getElementById('productName');
+        const productPriceInput = document.getElementById('productPrice');
+        const searchInput = document.getElementById('searchInput');
+        const searchButton = document.getElementById('searchButton');
+        const searchResult = document.getElementById('searchResult');
+        const productList = document.getElementById('productList');
+        const formTitle = document.getElementById('formTitle');
+        const submitButton = document.getElementById('submitButton');
+        const cancelButton = document.getElementById('cancelButton');
+        const productCount = document.getElementById('productCount');
+        const clearAllBtn = document.getElementById('clearAllBtn');
+        const statusIndicator = document.getElementById('statusIndicator');
+        const statusText = document.getElementById('statusText');
+
+        // Lista de productos pre-cargados - EXACTAMENTE como los mostraste
+        const initialProducts = [
+            { name: "Acapulco 400 gr palmitos enteros", price: 5100.00 },
+            { name: "Acapulco palmito en trozo 400gr", price: 1600.00 },
+            { name: "Aceite corazón 900ml", price: 2300.00 },
+            { name: "Aceite girasol 900ml", price: 2900.00 },
+            { name: "Aceite natura 900ml", price: 3400.00 },
+            { name: "Aceituna", price: 700.00 },
+            { name: "Aerosol aromatizante (cualquiera)", price: 3700.00 },
+            { name: "Agua mineral villamanao 2_1/2", price: 900.00 },
+            { name: "Agua mineral villavicencio", price: 600.00 },
+            { name: "Agua saborizada 1 -1/2 fresh", price: 1400.00 },
+            { name: "Agua saborizada 1 -1/2 libra", price: 1000.00 },
+            { name: "Agua saborizada 1 -1/2 placer", price: 1200.00 },
+            { name: "Alame extracto doble de tomate 150 gr", price: 1200.00 },
+            { name: "Algabo Baby shampoo", price: 3900.00 },
+            { name: "Algabo gel fijacion EXTRA fuerte", price: 2400.00 },
+            { name: "Algabo jabón líquido para manos ANTIBACTERIAL", price: 2200.00 },
+            { name: "Algabo quitaesmalte humectante", price: 1200.00 },
+            { name: "Algodón hidrofilo estrella clasico", price: 1300.00 },
+            { name: "Alicate chico", price: 1400.00 },
+            { name: "Almar salsa chica botella 500 gr", price: 1400.00 },
+            { name: "Andes lata", price: 1600.00 },
+            { name: "Andes litro", price: 3100.00 },
+            { name: "Anilina colibri", price: 2200.00 },
+            { name: "Ao _rubia lata", price: 2300.00 },
+            { name: "Ao_ variedades latas", price: 2300.00 },
+            { name: "Ao_rubias laton", price: 3300.00 },
+            { name: "Ao_variedades litro", price: 3900.00 },
+            { name: "AO-rubia ORO LATA", price: 2100.00 },
+            { name: "Ao.rubia litro", price: 3900.00 },
+            { name: "Argentitas x 3", price: 1000.00 },
+            { name: "Arroz carogran 500gr", price: 700.00 },
+            { name: "Arroz gallo 500gr", price: 1300.00 },
+            { name: "Arroz Luchetti 500gr", price: 900.00 },
+            { name: "Arvejas secas 300gr inalpa", price: 700.00 },
+            { name: "Avena tradicional o extra fina graniz", price: 3000.00 },
+            { name: "Ayudin lavandina gel + limpiador", price: 1800.00 },
+            { name: "Ayudin ropa qitamancha blancos intensos1200", price: 1200.00 },
+            { name: "Azúcar cachaqui 1kg", price: 1000.00 },
+            { name: "Azúcar Ledesma 1kg", price: 1400.00 },
+            { name: "Azúcar mitad 1kg", price: 800.00 },
+            { name: "Baby fresh facial wipes toallitas", price: 2000.00 },
+            { name: "Bajo cero litro", price: 2600.00 },
+            { name: "Barra quitamanchas 75g", price: 1000.00 },
+            { name: "Bialcohol (ALCOHOL ETILICO", price: 2800.00 },
+            { name: "Brahma dorada lata", price: 1300.00 },
+            { name: "Brahma lata", price: 1800.00 },
+            { name: "Brahma litro", price: 3400.00 },
+            { name: "Broches de plásticos para ropa 12 unidades", price: 1200.00 },
+            { name: "Budweiser lata", price: 1900.00 },
+            { name: "Budweiser latón", price: 3100.00 },
+            { name: "Budweiser litro", price: 3400.00 },
+            { name: "Caballa penesi 380gr", price: 3000.00 },
+            { name: "Café la Virginia Torrado clásico café molido 125 g", price: 2500.00 },
+            { name: "Campanita texturizado", price: 1200.00 },
+            { name: "Caracas pimiento morrón enteros", price: 2000.00 },
+            { name: "Caracas pimiento morrón morrón enteros común libre de gluten793gr", price: 5200.00 },
+            { name: "Cepillo dental Adulto l_134 cerdas suaves", price: 1000.00 },
+            { name: "Choclo granos inalpa 300gr", price: 1500.00 },
+            { name: "Chocolino 180 gr", price: 2000.00 },
+            { name: "Chupetin bob esponja o patricio", price: 500.00 },
+            { name: "Chupetin chupete.", price: 100.00 },
+            { name: "Chupetin común", price: 100.00 },
+            { name: "Chupetin con chicle", price: 150.00 },
+            { name: "Chupetin hamburguesa, coca, cola", price: 500.00 },
+            { name: "Chupetin ojo, brújula, fantasma etc", price: 500.00 },
+            { name: "Cif bioactive crema multi uso", price: 2100.00 },
+            { name: "Cif desinfectante de ambientes y superficies", price: 2600.00 },
+            { name: "Clean oveb limpias hornos microondas y parrillas", price: 2600.00 },
+            { name: "Colgate maxima protección anticaries", price: 2500.00 },
+            { name: "Corona 330 ML", price: 2800.00 },
+            { name: "Corona 710ml", price: 4500.00 },
+            { name: "Corona lata", price: 2800.00 },
+            { name: "Corona sin Alcohol 330ml", price: 2200.00 },
+            { name: "Criollitas individual", price: 500.00 },
+            { name: "Criollitas x 3", price: 1300.00 },
+            { name: "Danica ketchup 220gr", price: 1400.00 },
+            { name: "Danica ketchup 50 gr", price: 500.00 },
+            { name: "Danica mostaza 220 gr", price: 1000.00 },
+            { name: "Danica salsa golf 209gr", price: 1000.00 },
+            { name: "De la huerta puré de tomate 530gr", price: 1000.00 },
+            { name: "Desinfectante de ambiente y superficie smell fresh", price: 2900.00 },
+            { name: "Detergente aloe vera gigante lavavajilla", price: 1600.00 },
+            { name: "Dove jabón original", price: 2100.00 },
+            { name: "Dove MEN +care all body deo", price: 5400.00 },
+            { name: "Dulce de damasco dulcor", price: 1900.00 },
+            { name: "Dulce de leche 200gr tregar", price: 1600.00 },
+            { name: "Dulce de leche 400gr tregar", price: 2400.00 },
+            { name: "ECO_PACK DOVE DOVE RESTRICCION ACONDICIONADOR", price: 3300.00 },
+            { name: "ECO_PACK DOVE ultra cuidados", price: 3300.00 },
+            { name: "EDULCORANTE SI DIET 600ML", price: 3000.00 },
+            { name: "Edulcorante si light 500ml", price: 1300.00 },
+            { name: "Edulcorante SIDIET 500ml", price: 2600.00 },
+            { name: "Edulcorante sidiet200ml", price: 1400.00 },
+            { name: "Edulcorante SIDIET250ml", price: 1600.00 },
+            { name: "escolar", price: 200.00 },
+            { name: "Euro stil cepilló de pelo", price: 6500.00 },
+            { name: "fantoche", price: 800.00 },
+            { name: "FELPITA BLANQUISIMO (4UNIDAD", price: 4000.00 },
+            { name: "FELPITA para tu familia papel higiénico", price: 1700.00 },
+            { name: "Fideo familia robles cinta 500gr", price: 1700.00 },
+            { name: "Fideo Lucchetti 500gr", price: 1400.00 },
+            { name: "Fideo moños seco la providencia 500gr", price: 1500.00 },
+            { name: "Fideo santa clara 500gr", price: 2500.00 },
+            { name: "Fideo seco la providencia cabello de angel 500gr", price: 1500.00 },
+            { name: "Fideo spaghetti providencia 500gr", price: 1000.00 },
+            { name: "Formis x 102 grs", price: 1000.00 },
+            { name: "Formisx72", price: 700.00 },
+            { name: "Frasco de café Nescafé DOLCA 50 gr", price: 3800.00 },
+            { name: "Frasco de vidrio cafe DOLCA nescafe", price: 5000.00 },
+            { name: "fulbito", price: 200.00 },
+            { name: "Fuyi espirales insecticidas repele mosquitos", price: 4500.00 },
+            { name: "Galletas ontario x 3 kg", price: 13000.00 },
+            { name: "Garbanzo 300gr inalpa", price: 900.00 },
+            { name: "Gaseosa 3 litros manaos", price: 2000.00 },
+            { name: "Gaseosa 3 litros seco", price: 1800.00 },
+            { name: "Gaseosa 3 litros Talca", price: 2200.00 },
+            { name: "Gatorade 1250 ML", price: 4400.00 },
+            { name: "Gatorade 500 ML", price: 2200.00 },
+            { name: "Gatorade 750 ML", price: 2800.00 },
+            { name: "Gatorade manzana 500 ML", price: 2200.00 },
+            { name: "Gatorade manzana 750 ml", price: 2800.00 },
+            { name: "Gatorade naranja 1250ml", price: 4400.00 },
+            { name: "Glade Aerosol", price: 3500.00 },
+            { name: "Glade aerosol campos la vanda", price: 3500.00 },
+            { name: "Graciano sifón", price: 1600.00 },
+            { name: "Grillete mach3", price: 4000.00 },
+            { name: "hamblet", price: 200.00 },
+            { name: "Harina leudante 1kg", price: 1100.00 },
+            { name: "Harina pizza casera florencia", price: 1100.00 },
+            { name: "Harina TIPO 000 florencia 1kg", price: 900.00 },
+            { name: "Harina TIPO 0000 1KG", price: 1300.00 },
+            { name: "Hierba mate matinal 500gr", price: 1600.00 },
+            { name: "Hierba mate TARAGUI 500GR", price: 3500.00 },
+            { name: "Hinds ( crema para la piel)", price: 2800.00 },
+            { name: "Hinds crema de piel (grande)", price: 5200.00 },
+            { name: "Hnk rub lata 710 ML", price: 4900.00 },
+            { name: "Hnk rubia ta 473 ML", price: 3300.00 },
+            { name: "Hojaldre tía maruca", price: 1900.00 },
+            { name: "Imp rub lata 710 ML", price: 3300.00 },
+            { name: "Imp rubia lata 473 cc NR", price: 2100.00 },
+            { name: "Insecticida escudo en aerosol", price: 2900.00 },
+            { name: "Jabón duc", price: 1300.00 },
+            { name: "Jabón en pan gigante formula económica 120g", price: 500.00 },
+            { name: "Jabón en pan gigante limpieza clásica", price: 1100.00 },
+            { name: "Jabón en pan zorro sanitizante", price: 900.00 },
+            { name: "Jabón lux botanicals", price: 1300.00 },
+            { name: "Jabón PLUSBELLE", price: 1000.00 },
+            { name: "Jabón REXONA frescura revitalizante", price: 1300.00 },
+            { name: "Jardinera de hortalizas 300gr inalpas", price: 1000.00 },
+            { name: "Jugo de limón favinco 500 ML", price: 1800.00 },
+            { name: "Jugo de limón monte alto 500 ML", price: 1800.00 },
+            { name: "La blanca pate de foico 90 gr", price: 800.00 },
+            { name: "La blanca picadillo de carne", price: 800.00 },
+            { name: "La colina durazno 820gr", price: 2100.00 },
+            { name: "La colina tomate pelado", price: 1000.00 },
+            { name: "La providencia tirabuzon 500gr", price: 1000.00 },
+            { name: "La Virginia te con sabor cedron", price: 1800.00 },
+            { name: "La Virginia te con sabor limón", price: 1800.00 },
+            { name: "La Virginia te con sabor manzanilla", price: 1800.00 },
+            { name: "La Virginia te con sabor tilo", price: 1800.00 },
+            { name: "Leche 0 lactosa 1lt", price: 2200.00 },
+            { name: "Leche entera tregar _ cajita_1litro", price: 2000.00 },
+            { name: "Leche la lechera 800gr. En Polvo", price: 9500.00 },
+            { name: "Lentejas 300gr inalpas", price: 1200.00 },
+            { name: "Maggi puré de papas 125gr", price: 2800.00 },
+            { name: "Maggi puré de papas 200gr", price: 3600.00 },
+            { name: "Magistral x5 poder ANTIGRASA", price: 2000.00 },
+            { name: "Malta maltife 100 gr", price: 1300.00 },
+            { name: "Manteca de cacao BARRICHI", price: 1500.00 },
+            { name: "Maquinita de afeitar Gillette presto barba 2", price: 1400.00 },
+            { name: "Maquinita de afeitar minora", price: 800.00 },
+            { name: "Master lager lat 710ml", price: 3600.00 },
+            { name: "Master lager lata 473 ML", price: 2200.00 },
+            { name: "Mayoliva118gr", price: 1500.00 },
+            { name: "Mayonesa .fiesta 250 ml", price: 800.00 },
+            { name: "MAYONESA DANICA 1 KG", price: 4000.00 },
+            { name: "Mayonesa Danica 95 gr", price: 500.00 },
+            { name: "Mayonesa gellmanns 125 gr", price: 700.00 },
+            { name: "Mayonesa hellmanns 235 gr", price: 1300.00 },
+            { name: "Mayonesa hellmanns 475 gr", price: 2500.00 },
+            { name: "MAYONESA MAYODAN 1 KG", price: 3000.00 },
+            { name: "Mayonesa natura 237 gr", price: 1500.00 },
+            { name: "Media tarde x 3", price: 900.00 },
+            { name: "Merengadas", price: 1000.00 },
+            { name: "Michelob lata", price: 2100.00 },
+            { name: "Miel El nono Luis 250gr", price: 3500.00 },
+            { name: "Miel grande sin etiqueta", price: 4500.00 },
+            { name: "Miller rub lata 473 ML", price: 2800.00 },
+            { name: "Miller rub lata 710l n r", price: 4200.00 },
+            { name: "mini oreo", price: 900.00 },
+            { name: "minyo triple", price: 400.00 },
+            { name: "Morrón 200gr", price: 2000.00 },
+            { name: "Mosqui trap tabletas c/u", price: 150.00 },
+            { name: "Mosqui trap tabletas mata mosquitos", price: 3000.00 },
+            { name: "Mostaza Danica 69 gr", price: 400.00 },
+            { name: "Muñeco con caramelitos variedad animal", price: 2000.00 },
+            { name: "Needle book", price: 2000.00 },
+            { name: "Nescafé DOLCA DOY PACK 170gr", price: 7300.00 },
+            { name: "Nesquik 180g", price: 2100.00 },
+            { name: "Nikky toalla húmeda multiuso", price: 1800.00 },
+            { name: "Nivea men sensitive protect", price: 2200.00 },
+            { name: "Nivea Pearl & Beauty cuidado suave", price: 2200.00 },
+            { name: "Oreo clásica", price: 2000.00 },
+            { name: "Oreo sin tac", price: 2700.00 },
+            { name: "Paletón", price: 800.00 },
+            { name: "Panntene pro_vsolutions", price: 4300.00 },
+            { name: "PANTENE PRO_VMIRACLES", price: 4300.00 },
+            { name: "Papel higiénico CAMPANITA SOFT", price: 1500.00 },
+            { name: "Papel higiénico golf (suelto)", price: 600.00 },
+            { name: "Papel higiénico max 4 unidad", price: 3000.00 },
+            { name: "Pasta de dientes Oral B", price: 2700.00 },
+            { name: "Pasta dental Dentes fortes closeup", price: 2000.00 },
+            { name: "Patagonia 730ml", price: 4800.00 },
+            { name: "Patagonia lata", price: 3400.00 },
+            { name: "pcaramelo bolsa x 100gr", price: 700.00 },
+            { name: "Pennisi calamares en aceite", price: 3500.00 },
+            { name: "Perfume Disney (cualquiera )", price: 600.00 },
+            { name: "picnic", price: 400.00 },
+            { name: "Pico dulce", price: 200.00 },
+            { name: "Plubelle antitaspirante Jazmin", price: 2000.00 },
+            { name: "PLUSBELLE ACONDICIONADOR PROTECCION", price: 3400.00 },
+            { name: "PLUSBELLE antitranspirante", price: 3200.00 },
+            { name: "PLUSBELLE antitranspirante aloe y bambú", price: 3200.00 },
+            { name: "Poett música en primavera", price: 1500.00 },
+            { name: "Poett suavidad de bebe", price: 3500.00 },
+            { name: "Polenta instantánea presto pronta 490gr", price: 1300.00 },
+            { name: "Polvoritas", price: 500.00 },
+            { name: "Pomada para calzado colibri", price: 3400.00 },
+            { name: "Protector (toallita)Calipso diarios", price: 1000.00 },
+            { name: "Protector Always xtra tuallitas", price: 2200.00 },
+            { name: "Protector Doncella tuallitas", price: 1000.00 },
+            { name: "Providencia codo 800gr", price: 1000.00 },
+            { name: "Puré de huerta 210 gr", price: 600.00 },
+            { name: "Puré de tomate mora libre de gluten 520g", price: 700.00 },
+            { name: "Q variedades lata", price: 1700.00 },
+            { name: "Q.variedades litro", price: 3300.00 },
+            { name: "Quilmes 1890 lata", price: 1300.00 },
+            { name: "Quilmes 1890 litro", price: 2600.00 },
+            { name: "Quilmes lata", price: 1700.00 },
+            { name: "Quilmes latón", price: 2800.00 },
+            { name: "Quilmes litro", price: 3300.00 },
+            { name: "Quilmes sin alcohol lata", price: 1300.00 },
+            { name: "rasta simple", price: 1500.00 },
+            { name: "rasta triple", price: 2000.00 },
+            { name: "Red bull 250 ml", price: 3100.00 },
+            { name: "Rexona efficient(talco)", price: 3100.00 },
+            { name: "Rexona nueva fórmula", price: 4800.00 },
+            { name: "Rexona nutritivo", price: 3700.00 },
+            { name: "Rexona odorono", price: 2300.00 },
+            { name: "Rockstar ow bot 500ml", price: 1400.00 },
+            { name: "Rollo de cocina CARTA BELLA DAILY", price: 1700.00 },
+            { name: "Rollo de cocina DOL MAYOR", price: 1500.00 },
+            { name: "Rollo de cocina SOL MAYOR", price: 1200.00 },
+            { name: "Royal gelatina sin sabor", price: 1000.00 },
+            { name: "Sal fina yodada tres sal 500 g", price: 600.00 },
+            { name: "Sal gruesa tre sal 1kg", price: 800.00 },
+            { name: "Saladix bolsita", price: 600.00 },
+            { name: "Salsa de tomate triturado botella danmarco 1000gr", price: 1600.00 },
+            { name: "Salvado bagley individual", price: 1200.00 },
+            { name: "Salvado x 3", price: 1700.00 },
+            { name: "SANDROG AGUA OXIGENADA ESTABILIZADA 10 VOL", price: 600.00 },
+            { name: "Sarnias en aceite lata", price: 1900.00 },
+            { name: "Savora 60g", price: 700.00 },
+            { name: "Sch rub lata 470 4x6 loc", price: 2000.00 },
+            { name: "Sch rub lata 710 ML cc NR 4x6 loc", price: 3000.00 },
+            { name: "Seco bot", price: 1000.00 },
+            { name: "Seco sif", price: 1500.00 },
+            { name: "Seiseme jabón en pan", price: 2100.00 },
+            { name: "Shampoo plusbelle brillo", price: 3400.00 },
+            { name: "Sobre de queso rallado la quesera 40 gr", price: 700.00 },
+            { name: "Sobre de queso serenísima 35 gr", price: 1600.00 },
+            { name: "Soda Graciano bot", price: 1300.00 },
+            { name: "Sonrisa", price: 1000.00 },
+            { name: "Speed chico", price: 1800.00 },
+            { name: "Speed grande", price: 2800.00 },
+            { name: "Stella artois lata", price: 2700.00 },
+            { name: "Stella artois latón", price: 4100.00 },
+            { name: "Stella artois litro", price: 4600.00 },
+            { name: "Stella sin alcohol lata", price: 2100.00 },
+            { name: "Suave pepino &Aloe vera jabón líquido jabón liquido", price: 1600.00 },
+            { name: "Surtido diversión", price: 2000.00 },
+            { name: "Surtido bagley", price: 2500.00 },
+            { name: "Surtido variedad x 400", price: 2500.00 },
+            { name: "Talco algabo foot", price: 1800.00 },
+            { name: "Talco Veritas original", price: 3100.00 },
+            { name: "Talco Veritas protección eficiente", price: 3100.00 },
+            { name: "tatin simple", price: 400.00 },
+            { name: "tatin triple", price: 700.00 },
+            { name: "Te la Virginia 25 saquitos", price: 900.00 },
+            { name: "Te taragui 25 saquito", price: 1100.00 },
+            { name: "Velas x4 msi", price: 1000.00 },
+            { name: "Veritas hombre original antitranspirante", price: 2000.00 },
+            { name: "Veritas protección fresca antitranspirante", price: 2000.00 },
+            { name: "vimar triple", price: 500.00 },
+            { name: "WD_40", price: 7300.00 },
+            { name: "X5 doble acción Nueva fórmula", price: 2900.00 },
+            { name: "Yerba mate CBSe hierbas serranas 500gr", price: 2400.00 },
+            { name: "Yerba mate Nuñez 500gr", price: 1500.00 },
+            { name: "Yerba mate Playadito 500gr", price: 2500.00 },
+            { name: "Yerba mate Rosamonte 500gr", price: 2400.00 },
+            { name: "Yerba mate sabor tradicional 250gr", price: 2900.00 },
+            { name: "Yerba mate sello negro500gr", price: 1100.00 },
+            { name: "Yerba mate verde flor 500gr", price: 2200.00 },
+            { name: "Zorro ultra cocina", price: 3100.00 }
+        ];
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeFirebase();
+            
+            // Event Listeners
+            productForm.addEventListener('submit', handleProductSubmit);
+            searchButton.addEventListener('click', performSearch);
+            searchInput.addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            cancelButton.addEventListener('click', cancelEdit);
+            clearAllBtn.addEventListener('click', clearAllProducts);
+        });
+
+        // Inicializar Firebase con persistencia offline
+        async function initializeFirebase() {
+            try {
+                // Habilitar persistencia offline
+                await enableIndexedDbPersistence(db);
+                console.log("Persistencia offline habilitada");
+                
+                // Cargar productos
+                loadProducts();
+                
+                // Actualizar estado de conexión
+                updateConnectionStatus(true, "Conectado a la base de datos");
+            } catch (error) {
+                console.error("Error al habilitar persistencia: ", error);
+                if (error.code === 'failed-precondition') {
+                    // Múltiples pestañas abiertas, persistencia solo puede habilitarse en una pestaña
+                    updateConnectionStatus(true, "Conectado (persistencia limitada)");
+                    loadProducts();
+                } else if (error.code === 'unimplemented') {
+                    // El navegador no soporta persistencia
+                    updateConnectionStatus(true, "Conectado (sin persistencia offline)");
+                    loadProducts();
+                } else {
+                    updateConnectionStatus(false, "Error de conexión");
+                }
+            }
+        }
+
+        // Actualizar estado de conexión
+        function updateConnectionStatus(connected, message) {
+            if (connected) {
+                statusIndicator.className = 'status-indicator status-connected';
+            } else {
+                statusIndicator.className = 'status-indicator status-disconnected';
+            }
+            statusText.textContent = message;
+        }
+
+        // Cargar productos desde Firebase
+        function loadProducts() {
+            const productsCollection = collection(db, 'products');
+            
+            // Escuchar cambios en tiempo real
+            onSnapshot(productsCollection, 
+                async (snapshot) => {
+                    products = [];
+                    snapshot.forEach((doc) => {
+                        products.push({
+                            id: doc.id,
+                            ...doc.data()
+                        });
+                    });
+                    
+                    // Si no hay productos, cargar los productos iniciales
+                    if (products.length === 0) {
+                        await loadInitialProducts();
+                    } else {
+                        renderProductList();
+                        updateProductCount();
+                    }
+                },
+                (error) => {
+                    console.error("Error al cargar productos: ", error);
+                    updateConnectionStatus(false, "Error al cargar productos");
+                    showMessage('Error al cargar los productos', 'error');
+                }
+            );
+        }
+
+        // Cargar productos iniciales
+        async function loadInitialProducts() {
+            try {
+                showMessage('Cargando productos iniciales...', 'success');
+                
+                const batch = writeBatch(db);
+                
+                for (const product of initialProducts) {
+                    const docRef = doc(collection(db, 'products'));
+                    batch.set(docRef, {
+                        name: product.name,
+                        price: product.price,
+                        createdAt: new Date(),
+                        updatedAt: new Date()
+                    });
+                }
+                
+                await batch.commit();
+                showMessage(`${initialProducts.length} productos cargados correctamente`, 'success');
+            } catch (error) {
+                console.error("Error al cargar productos iniciales: ", error);
+                showMessage('Error al cargar los productos iniciales', 'error');
+            }
+        }
+
+        // Funciones
+        async function handleProductSubmit(e) {
+            e.preventDefault();
+            
+            const name = productNameInput.value.trim();
+            const price = parseFloat(productPriceInput.value);
+            
+            // Validaciones
+            if (!name) {
+                showMessage('Por favor, ingresa un nombre para el producto', 'error');
+                return;
+            }
+            
+            if (!price || price <= 0) {
+                showMessage('Por favor, ingresa un precio válido', 'error');
+                return;
+            }
+            
+            try {
+                if (editingProductId) {
+                    // Editar producto existente
+                    const productRef = doc(db, 'products', editingProductId);
+                    await updateDoc(productRef, {
+                        name: name,
+                        price: price,
+                        updatedAt: new Date()
+                    });
+                    showMessage(`Producto "${name}" actualizado correctamente`, 'success');
+                } else {
+                    // Verificar si el producto ya existe
+                    const existingProduct = products.find(p => p.name.toLowerCase() === name.toLowerCase());
+                    if (existingProduct) {
+                        showMessage(`El producto "${name}" ya existe. Usa la opción "Editar" para modificar su precio.`, 'error');
+                        return;
+                    }
+                    
+                    // Agregar nuevo producto
+                    await addDoc(collection(db, 'products'), {
+                        name: name,
+                        price: price,
+                        createdAt: new Date(),
+                        updatedAt: new Date()
+                    });
+                    showMessage(`Producto "${name}" agregado correctamente`, 'success');
+                }
+                
+                // Limpiar formulario
+                productForm.reset();
+                cancelEdit();
+                
+            } catch (error) {
+                console.error("Error al guardar producto: ", error);
+                showMessage('Error al guardar el producto', 'error');
+            }
+        }
+
+        async function editProduct(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+            
+            productNameInput.value = product.name;
+            productPriceInput.value = product.price;
+            
+            editingProductId = id;
+            formTitle.textContent = 'Editar Producto';
+            submitButton.innerHTML = '<i class="fas fa-save"></i> Actualizar Producto';
+            cancelButton.style.display = 'block';
+            
+            // Scroll al formulario
+            document.querySelector('.card').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        async function deleteProduct(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+            
+            if (confirm(`¿Estás seguro de que quieres eliminar el producto "${product.name}"?`)) {
+                try {
+                    await deleteDoc(doc(db, 'products', id));
+                    showMessage(`Producto "${product.name}" eliminado correctamente`, 'success');
+                    
+                    // Si estábamos editando este producto, cancelar la edición
+                    if (editingProductId === id) {
+                        cancelEdit();
+                    }
+                } catch (error) {
+                    console.error("Error al eliminar producto: ", error);
+                    showMessage('Error al eliminar el producto', 'error');
+                }
+            }
+        }
+
+        async function clearAllProducts() {
+            if (products.length === 0) {
+                showMessage('No hay productos para eliminar', 'error');
+                return;
+            }
+            
+            if (confirm(`¿Estás seguro de que quieres eliminar TODOS los productos (${products.length} productos)? Esta acción no se puede deshacer.`)) {
+                try {
+                    // Eliminar todos los productos uno por uno
+                    const deletePromises = products.map(product => 
+                        deleteDoc(doc(db, 'products', product.id))
+                    );
+                    
+                    await Promise.all(deletePromises);
+                    showMessage('Todos los productos han sido eliminados', 'success');
+                    cancelEdit();
+                } catch (error) {
+                    console.error("Error al eliminar productos: ", error);
+                    showMessage('Error al eliminar los productos', 'error');
+                }
+            }
+        }
+
+        function cancelEdit() {
+            editingProductId = null;
+            formTitle.textContent = 'Agregar Producto';
+            submitButton.innerHTML = '<i class="fas fa-save"></i> Agregar Producto';
+            cancelButton.style.display = 'none';
+            productForm.reset();
+        }
+
+        function performSearch() {
+            const searchTerm = searchInput.value.trim().toLowerCase();
+            
+            if (searchTerm === '') {
+                searchResult.innerHTML = '<p><i class="fas fa-exclamation-circle"></i> Por favor, ingresa un término de búsqueda</p>';
+                return;
+            }
+            
+            const foundProducts = products.filter(product => 
+                product.name.toLowerCase().includes(searchTerm)
+            );
+            
+            if (foundProducts.length > 0) {
+                // Ordenar resultados alfabéticamente
+                foundProducts.sort((a, b) => a.name.localeCompare(b.name));
+                displaySearchResults(foundProducts);
+            } else {
+                searchResult.innerHTML = '<p><i class="fas fa-search"></i> No se encontró ningún producto con ese nombre</p>';
+            }
+        }
+
+        function displaySearchResults(foundProducts) {
+            if (foundProducts.length === 1) {
+                const product = foundProducts[0];
+                searchResult.innerHTML = `
+                    <div style="font-size: 1.3rem; margin-bottom: 15px; color: var(--secondary-color);">
+                        <strong>${product.name}</strong>
+                    </div>
+                    <div style="font-size: 1.8rem; color: var(--accent-color); font-weight: bold;">
+                        $${product.price.toFixed(2)}
+                    </div>
+                `;
+            } else {
+                let html = '<p style="margin-bottom: 20px; color: var(--secondary-color);"><i class="fas fa-list"></i> Se encontraron varios productos:</p>';
+                foundProducts.forEach(product => {
+                    html += `
+                        <div class="product-item" style="border: none; padding: 10px 0;">
+                            <div class="product-name">${product.name}</div>
+                            <div class="product-price">$${product.price.toFixed(2)}</div>
+                        </div>
+                    `;
+                });
+                searchResult.innerHTML = html;
+            }
+        }
+
+        function renderProductList() {
+            if (products.length === 0) {
+                productList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-box-open"></i>
+                        <h3>No hay productos registrados</h3>
+                        <p>Agrega tu primer producto usando el formulario de arriba</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Ordenar productos alfabéticamente
+            products.sort((a, b) => a.name.localeCompare(b.name));
+            
+            productList.innerHTML = products.map(product => `
+                <div class="product-item">
+                    <div>
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-price">$${product.price.toFixed(2)}</div>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-warning" onclick="editProduct('${product.id}')"><i class="fas fa-edit"></i> Editar</button>
+                        <button class="btn btn-danger" onclick="deleteProduct('${product.id}')"><i class="fas fa-trash"></i> Eliminar</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateProductCount() {
+            productCount.textContent = products.length;
+        }
+
+        function showMessage(message, type) {
+            // Eliminar mensajes existentes
+            const existingMessages = document.querySelectorAll('.message');
+            existingMessages.forEach(msg => msg.remove());
+            
+            // Crear nuevo mensaje
+            const messageEl = document.createElement('div');
+            messageEl.className = `message ${type}`;
+            messageEl.textContent = message;
+            
+            // Insertar después del formulario
+            productForm.parentNode.insertBefore(messageEl, productForm.nextSibling);
+            
+            // Eliminar después de 3 segundos
+            setTimeout(() => {
+                if (messageEl.parentNode) {
+                    messageEl.remove();
+                }
+            }, 3000);
+        }
+
+        // Hacer las funciones disponibles globalmente para los onclick
+        window.editProduct = editProduct;
+        window.deleteProduct = deleteProduct;
+    </script>
+</body>
+</html>
